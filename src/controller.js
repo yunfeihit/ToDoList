@@ -84,22 +84,20 @@ function bootstrapApp() {
     }
 }
 
-function handleSidebarProjectBtn(appState) {
-    if (appState.ifMainContentIsExpand) {
-        foldAllTodoItems();
-        appState.ifMainContentIsExpand = false;
-    } else {
-        return;
-    } 
-}
+function handleSidebarProjectBtn(appState, appHandlers) {
+    renderMainContent(appHandlers);
+    foldAllTodoItems();
+    appState.loadingPage = 'project';
+    }
 
 function handleSidebarTodoBtn(appState, appHandlers) {
     renderMainContent(appHandlers);
-    appState.ifMainContentIsExpand = true;
+    appState.loadingPage = 'todo';
 }
 
-function handleSidebarCalendarBtn() {
+function handleSidebarCalendarBtn(appState) {
     renderCalendarPage();
+    appState.loadingPage = 'canlendar';
 }
 
 function handleAddProjectBtn(newProjectName, appHandlers) {
@@ -201,10 +199,10 @@ function loadPage() {
     //sidebar:
     renderProjectsInSidebar(appHandlers);
     buildAddProjectComponent(handleAddProjectBtn, appHandlers);
-    const appState = {ifMainContentIsExpand: true};//(!!improtant: should not use a variable like: 'let ifMainContentIsExpand = ture', since only the copy of varible will be changed inside a funcion. using object will be the reference, change the status directlly)
+    const appState = {loadingPage: null};//(!!improtant: should not use a variable like: 'let loadingPage = ture', since only the copy of varible will be changed inside a funcion. using object will be the reference, change the status directlly)
     bindSidebarProjectBtn(() => handleSidebarProjectBtn(appState, appHandlers)); 
     bindSidebarTodoBtn(() => handleSidebarTodoBtn(appState, appHandlers));
-    bindSidebarCalendarBtn(handleSidebarCalendarBtn);
+    bindSidebarCalendarBtn(() => handleSidebarCalendarBtn(appState));
 }
 
 
