@@ -432,7 +432,8 @@ body {
 }
 
 .todo-isDone-item > p {
-    overflow: scroll;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
     max-width: calc(120px - 20px);
     flex: 1;
